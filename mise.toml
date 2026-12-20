@@ -1,6 +1,6 @@
 [tools]
 "github:reidransom/jigyll" = { version = "1.20.1", matching = "jigyll" }
-"github:reidransom/takeoff" = { version = "0.12.0", matching = "takeoff-v" }
+"github:reidransom/takeoff" = { version = "0.13.0", matching = "takeoff-v" }
 
 [tasks.test]
 description = "Run hosted theme packaging tests"
