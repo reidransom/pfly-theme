@@ -90,6 +90,25 @@
     gap: 1rem;
   }
   .site-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--foreground);
+    img { flex: none; border-radius: 0.4rem; }
+    .project-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 1rem;
+      font-weight: 500;
+      padding-inline-start: 0.8rem;
+      margin-inline-start: 0.4rem;
+      border-inline-start: 1px solid var(--border);
+      color: var(--muted-foreground);
+    }
+    @media (max-width: 30rem) {
+      .site-brand { display: none; }
+      .project-title { margin: 0; padding: 0; border: 0; color: inherit; }
+    }
     min-width: 0;
     font-family: var(--font-sans);
     font-size: var(--docside-text-h4);

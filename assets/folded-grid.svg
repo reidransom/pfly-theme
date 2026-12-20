@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="228 0 972 305">
+  <defs>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#363733"/>
+    </pattern>
+    <pattern id="fold" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="translate(3 1) skewY(-23) scale(1 .79)">
+      <circle cx="1.5" cy="1.5" r="1.05" fill="#444540"/>
+    </pattern>
+    <pattern id="edge" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(12) scale(.93 .88)">
+      <circle cx="1.5" cy="1.5" r="1" fill="#343531"/>
+    </pattern>
+  </defs>
+  <path fill="url(#dots)" d="M228 -16 742 -52 474 261 389 178Z"/>
+  <path fill="#1d1e1b" d="M742 -52 474 261 1200 -29Z"/>
+  <path fill="url(#fold)" d="M742 -52 474 261 1200 -29Z"/>
+  <path fill="#131412" d="M1200 -29 474 261 742 303Z"/>
+  <path fill="url(#edge)" d="M1200 -29 474 261 742 303Z"/>
+  <path fill="none" stroke="#41423d" d="M742 -52 474 261 1200 -29"/>
+</svg>

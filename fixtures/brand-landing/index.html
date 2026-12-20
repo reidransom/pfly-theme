@@ -1,0 +1,21 @@
+---
+layout: landing
+title: Example Landing
+description: Reusable landing layout check.
+stylesheets:
+  - /assets/terminal.css
+  - /assets/landing.css
+---
+<div class="landing">
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Example <span>landing.</span></h1>
+        <p>{{ page.description | escape }}</p>
+      </div>
+    </div>
+    <div class="deploy-example">
+      {% include deploy.html domain="example.dev" command="example deploy" files="12 files generated" label="Example deployment" %}
+    </div>
+  </main>
+</div>

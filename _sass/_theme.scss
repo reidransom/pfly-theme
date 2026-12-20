@@ -1,4 +1,10 @@
-// Basecoat owns shared colors and font stacks. Only documentation extensions live here.
+// The shared pfly stylesheet supplies brand colors and font stacks.
+@media screen {
+  :root[data-theme="pfly"] {
+    --docside-link: var(--cyan);
+    :is(h1, h2, h3, h4, h5, h6, .site-title) { color: var(--paper); }
+  }
+}
 @layer docside {
   :root {
     --docside-code-bg: var(--muted);

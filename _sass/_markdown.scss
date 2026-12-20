@@ -43,7 +43,7 @@
     h6 { font-size: var(--docside-text-h6); }
 
     a {
-      color: var(--primary);
+      color: var(--docside-link, var(--primary));
       text-decoration: underline;
       text-underline-offset: 0.15em;
     }

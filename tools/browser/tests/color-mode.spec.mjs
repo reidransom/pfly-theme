@@ -50,7 +50,7 @@ for (const prefix of ['', '/docs']) {
     await expectTheme(page, 'dark');
     const dark = await colors(page);
     expect(dark.body).not.toEqual(light.body);
-    for (const custom of ['punk', 'ice']) {
+    for (const custom of ['pfly', 'punk', 'ice']) {
       await page.locator('#color-mode').selectOption(custom);
       await expectTheme(page, custom, 'dark');
       expect((await colors(page)).body).not.toEqual(dark.body);
@@ -293,8 +293,8 @@ test('blocked storage keeps switching and Auto functional', async ({ page }) => 
   await page.emulateMedia({ colorScheme: 'dark' });
   await expectTheme(page, 'dark');
   await page.reload();
-  await expect(page.locator('#color-mode')).toHaveValue('auto');
-  await expectTheme(page, 'dark');
+  await expect(page.locator('#color-mode')).toHaveValue('pfly');
+  await expectTheme(page, 'pfly', 'dark');
 });
 
 test('only Auto follows live system appearance, and invalid preferences resolve to Auto', async ({ page }) => {
@@ -313,7 +313,7 @@ test('only Auto follows live system appearance, and invalid preferences resolve 
   }
   await page.locator('#color-mode').selectOption('auto');
   await expectTheme(page, 'light');
-  expect(await page.evaluate(() => localStorage.getItem('starlight-theme'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('starlight-theme'))).toBe('auto');
   await page.emulateMedia({ colorScheme: 'dark' });
   await expectTheme(page, 'dark');
   await page.emulateMedia({ colorScheme: 'light' });
@@ -332,5 +332,17 @@ test('custom palettes load once per page and stock themes never request a palett
   }
   expect(requested.filter((path) => path.endsWith('/punk.json'))).toHaveLength(1);
   expect(requested.filter((path) => /\/(?:light|dark)\.json$/.test(path))).toEqual([]);
-  await expect(page.locator('#color-mode option')).toHaveText(['Dark', 'Light', 'Punk', 'Ice', 'Auto']);
+  await expect(page.locator('#color-mode option')).toHaveText(['pfly', 'Dark', 'Light', 'Punk', 'Ice', 'Auto']);
+});
+
+test('pfly defaults to graphite and respects an explicit Auto after reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await expectTheme(page, 'pfly', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 11, 9)');
+  await expect(page.locator('.site-brand')).toHaveText('pfly');
+  await page.locator('#color-mode').selectOption('auto');
+  await page.reload();
+  await expect(page.locator('#color-mode')).toHaveValue('auto');
+  await expectTheme(page, 'light');
 });

@@ -1,0 +1,47 @@
+---
+layout: landing
+---
+{%- assign brand_cfg = site.theme_brand -%}
+{%- assign home_url = page.home_url | default: brand_cfg.home_url | default: '/' -%}
+{%- assign home_label = page.home_label | default: brand_cfg.home_label | default: 'pfly home' -%}
+{%- assign logo_src = page.logo | default: brand_cfg.logo | default: '/assets/pfly-wordmark.svg' -%}
+{%- assign logo_alt = page.logo_alt | default: brand_cfg.logo_alt | default: 'pfly' -%}
+{%- assign section_url = page.section_url | default: brand_cfg.section_url | default: '/private/brand/' -%}
+{%- if page.section_label != nil -%}{%- assign section_label = page.section_label -%}{%- elsif brand_cfg.section_label != nil -%}{%- assign section_label = brand_cfg.section_label -%}{%- else -%}{%- assign section_label = 'Brand Documentation' -%}{%- endif -%}
+{%- assign copyright_owner = page.copyright | default: brand_cfg.copyright | default: 'pfly' -%}
+{%- assign footer_url = page.footer_url | default: brand_cfg.footer_url | default: '/private/brand/' -%}
+{%- if page.footer_label != nil -%}{%- assign footer_label = page.footer_label -%}{%- elsif brand_cfg.footer_label != nil -%}{%- assign footer_label = brand_cfg.footer_label -%}{%- else -%}{%- assign footer_label = 'Brand' -%}{%- endif -%}
+
+<div class="shell">
+  <header class="header">
+    <a class="brand-home" href="{{ home_url | relative_url }}" aria-label="{{ home_label | escape }}">
+      <img src="{{ logo_src | relative_url }}" alt="{{ logo_alt | escape }}" width="288" height="137">
+    </a>
+    {%- if section_label and section_label != '' %}
+    <a class="header-meta" href="{{ section_url | relative_url }}">{{ section_label | escape }}</a>
+    {%- endif %}
+  </header>
+
+  <main class="doc">
+    <div class="doc-header">
+      <div>
+        <p class="eyebrow" data-accent="{{ page.accent | default: 'lime' }}">{{ page.eyebrow | default: "Brand" }}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}<p class="doc-lead">{{ page.description }}</p>{% endif %}
+      </div>
+      {% if page.illustration %}
+        <img class="doc-art" src="{{ page.illustration | relative_url }}" alt="" width="520" height="385">
+      {% endif %}
+    </div>
+    <article class="doc-body">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© {{ 'now' | date: '%Y' }} {{ copyright_owner | escape }}</span>
+    {%- if footer_label and footer_label != '' %}
+    <a href="{{ footer_url | relative_url }}">{{ footer_label | escape }}</a>
+    {%- endif %}
+  </footer>
+</div>

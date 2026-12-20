@@ -1,0 +1,125 @@
+body { line-height: 1.5; }
+a { color: inherit; }
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+.landing {
+  --gutter: max(5%, 50% - 500px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--gutter);
+  overflow: clip;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  row-gap: clamp(24px, 3.5vw, 44px);
+  padding-block: clamp(28px, 4vw, 48px) clamp(32px, 4.5vw, 52px);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw) -4% 30%;
+  background: url("./folded-grid.svg") left top / auto 100% no-repeat;
+}
+.brand { width: clamp(74px, 9vw, 94px); align-self: start; }
+.brand img { display: block; width: 100%; height: auto; }
+.dragon {
+  grid-area: 1 / 2 / 3;
+  place-self: center end;
+  width: 107%;
+  height: auto;
+  margin-right: -4.5%;
+}
+.hero-copy h1 {
+  font-size: clamp(42px, 6.7vw, 76px);
+  line-height: 1;
+  letter-spacing: -.055em;
+  font-weight: 600;
+  color: var(--paper);
+}
+.hero-copy h1 span { color: var(--lime); }
+.hero-copy p {
+  max-width: 98%;
+  margin-top: clamp(16px, 2.5vw, 26px);
+  font-size: clamp(15px, 2vw, 21px);
+  letter-spacing: -.01em;
+  line-height: 1.53;
+  text-wrap: balance;
+}
+
+.deploy-example {
+  max-width: 680px;
+  margin-inline: auto;
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.signup {
+  display: grid;
+  grid-template-columns: 1fr minmax(340px, 48%);
+  gap: 18px;
+  margin-block: clamp(26px, 4vw, 44px) clamp(28px, 4.4vw, 46px);
+}
+.signup h2 { font-size: 19px; font-weight: 600; letter-spacing: -.035em; color: var(--paper); }
+.signup p { margin-top: 5px; font-size: 13px; }
+.signup-fields { display: flex; gap: 7px; }
+.signup input, .signup button {
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 6px;
+  font: inherit;
+}
+.signup input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #71726c;
+  background: transparent;
+  color: var(--paper);
+  font-size: 16px;
+}
+.signup input::placeholder { color: var(--mist); }
+.signup button {
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--lime);
+  color: #181d10;
+  border: 0;
+  cursor: pointer;
+}
+.signup button:hover { background: #dcff9f; }
+.signup button:disabled { opacity: .7; cursor: wait; }
+.signup-status { color: var(--lime); }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  margin-top: auto;
+  border-top: 1px solid var(--dark-rule);
+  color: var(--silver);
+  font: 12px var(--mono);
+}
+.footer a { padding-block: 14px; text-decoration: none; }
+.footer a:hover { color: var(--cyan); }
+.footer a::before { content: "+"; color: var(--cyan); margin-right: 8px; }
+
+@media (max-width: 720px) {
+  .signup { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 36% 64%; padding-block: 0 30px; row-gap: 0; }
+  .hero::before { inset: 0 -6% auto 21%; height: min(55vw, 245px); }
+  .brand { width: 66px; margin-top: 24px; }
+  .dragon { grid-area: 1 / 2; width: min(100%, 290px); margin-right: -5%; }
+  .hero-copy { grid-column: 1 / -1; margin-top: 6px; }
+  .hero-copy h1 { font-size: clamp(38px, 11.6vw, 62px); }
+  .hero-copy p { max-width: none; font-size: clamp(15px, 3.85vw, 17px); }
+  .signup input, .signup button { padding-inline: 10px; }
+}
+@media (max-width: 360px) {
+  .signup-fields { flex-direction: column; }
+}

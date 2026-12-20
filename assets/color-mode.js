@@ -41,18 +41,20 @@
       /* Storage is optional. */
     }
   };
-  let savedPreference;
+  let savedPreference = 'pfly';
   try {
-    savedPreference = localStorage.getItem('starlight-theme');
+    savedPreference = localStorage.getItem('starlight-theme') ?? 'pfly';
   } catch {
     /* A denied preference must not prevent Auto or fresh colors. */
   }
-  const initialId = !savedPreference || savedPreference === 'auto'
+  const initialId = savedPreference === 'auto'
     ? (system.matches ? 'dark' : 'light') : savedPreference;
   if (initialId === 'light' || initialId === 'dark') {
     // Stock schemes need no JSON snapshot to restore before the first paint.
     setPalette(stock(initialId), null);
   } else {
+    // Stay dark on first paint while the pfly palette is in flight.
+    if (initialId === 'pfly') setPalette(stock('dark'), null);
     try {
       const cached = JSON.parse(localStorage.getItem(cacheKey));
       if (cached?.version === cacheVersion && cached.id === initialId &&
@@ -148,8 +150,7 @@
       void apply();
       updatePicker();
       try {
-        if (preference === 'auto') localStorage.removeItem('starlight-theme');
-        else localStorage.setItem('starlight-theme', preference);
+        localStorage.setItem('starlight-theme', preference);
       } catch {
         /* This page still honors changes when persistence is denied. */
       }

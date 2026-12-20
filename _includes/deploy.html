@@ -1,0 +1,16 @@
+<figure class="terminal folded" aria-label="{{ include.label | default: 'Example pfly deployment' | escape }}">
+  <div class="terminal-bar">
+    {{ include.domain | default: 'pfly.dev' }}
+    <span class="branch">
+      <img src="{{ '/assets/branch.svg' | relative_url }}" alt="" width="16" height="20">
+      {{ include.branch | default: 'main' }}
+    </span>
+  </div>
+  <div class="terminal-body">
+    <div><span aria-hidden="true">$</span> <code>{{ include.command | default: 'pfly deploy' }}</code></div>
+    <dl>
+      <div><dt>build<span>:</span></dt><dd>{{ include.files | default: '27 files generated' }}</dd></div>
+      <div><dt>deploy<span>:</span></dt><dd class="deploy-url">https://{{ include.domain | default: 'pfly.dev' }}</dd></div>
+    </dl>
+  </div>
+</figure>

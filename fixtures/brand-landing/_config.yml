@@ -1,0 +1,22 @@
+title: Example Brand Site
+url: ""
+baseurl: ""
+theme: docside
+favicon: /assets/paper-dragon-icon.svg
+theme_brand:
+  home_url: /
+  home_label: Example home
+  logo: /assets/pfly-wordmark.svg
+  logo_alt: Example Brand
+  section_url: /brand/
+  section_label: Brand Guide
+  copyright: Example Co
+  footer_url: /brand/
+  footer_label: Brand
+navigation:
+  - label: Home
+    link: /
+  - label: Guide
+    link: /guide.html
+exclude:
+  - _site

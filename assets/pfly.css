@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--mono);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --graphite: #0a0b09;
+  --paper: #f7f7f2;
+  --lime: #c1f66a;
+  --cyan: #50e4ff;
+  --pink: #ff328d;
+  --mist: #cacbc5;
+  --silver: #b4b5ae;
+  --charcoal: #1b1c19;
+  --dark-rule: #32332f;
+}
+/* The landing shell has no Docside color controller. */
+:root:not([data-theme]) {
+  color-scheme: dark;
+}
+:root:not([data-theme]) * { box-sizing: border-box; }
+:root:not([data-theme]) body {
+  margin: 0;
+  background: var(--graphite);
+  color: var(--mist);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:root:not([data-theme]) code { font-family: var(--mono); }
+
+.folded {
+  --fold: 28px;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+.folded::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: var(--fold);
+  height: var(--fold);
+  background: url("./fold.svg") no-repeat center / contain;
+}

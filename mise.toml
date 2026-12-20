@@ -1,0 +1,17 @@
+[tools]
+"github:reidransom/jigyll" = { version = "1.20.1", matching = "jigyll" }
+"github:reidransom/takeoff" = { version = "0.12.0", matching = "takeoff-v" }
+
+[tasks.test]
+description = "Run hosted theme packaging tests"
+run = '_tools/test_theme.sh'
+
+[tasks.theme-build]
+description = "Package a hosted pfly-theme release from HEAD"
+usage = 'arg "<version>"'
+run = '_tools/theme.sh build "$usage_version"'
+
+[tasks.theme-publish]
+description = "Verify and publish a new hosted pfly-theme release"
+usage = 'arg "<version>"'
+run = '_tools/theme.sh publish "$usage_version"'

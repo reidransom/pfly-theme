@@ -3,7 +3,6 @@ lang: en
 theme: docside
 url: ""
 baseurl: ""
-favicon_dir: /assets/favicons
 navigation:
   - label: Guides
     items:

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 1024 1024">
+  <title>Paper dragon icon</title>
+  <desc>A silver origami dragon faces right on a graphite background.</desc>
+  <rect width="1024" height="1024" fill="#0a0b09"/>
+  <g stroke-linejoin="round">
+    <!-- Folded tail. -->
+    <path fill="#b1b2ae" d="M139 840 235 734 371 668 553 786Z"/>
+    <path fill="#edeef0" d="M235 734 371 668 553 786Z"/>
+    <path fill="#787a76" d="M139 840 316 768 553 786Z"/>
+    <!-- The long white neck is a single legible silhouette. -->
+    <path fill="#f4f4ef" d="M509 571 590 458 715 522 626 719 553 786 414 477Z"/>
+    <path fill="#cdcfc9" d="M590 458 715 522 626 719Z"/>
+    <path fill="#e1e2db" d="M509 571 626 719 553 786Z"/>
+    <!-- Broad wing planes, with a narrow paper-white leading fold. -->
+    <path fill="#bbbcb6" d="M112 464 414 477 553 786 240 595Z"/>
+    <path fill="#60615f" d="M240 595 414 477 553 786Z"/>
+    <path fill="#979891" d="M414 477 446 640 553 786Z"/>
+    <path fill="#f7f7f2" d="M112 464 414 477 553 786 393 493Z"/>
+    <!-- One swept-back horn, expressed as three large paper folds. -->
+    <path fill="#a3a49f" d="M358 180 786 338 579 357 468 322Z"/>
+    <path fill="#60615f" d="M358 180 579 357 468 322Z"/>
+    <path fill="#cdcfc9" d="M358 180 644 285 579 357Z"/>
+    <path fill="#edeef0" d="M598 252 686 287 666 304Z"/>
+    <!-- Unbroken face and rear cheek fold. -->
+    <path fill="#f7f7f2" d="M358 180 786 338 912 464 877 522 715 522 590 458 413 395 579 357Z"/>
+    <path fill="#cdcfc9" d="M413 395 579 357 590 458Z"/>
+    <path fill="#e1e2db" d="M590 458 715 522 877 522 747 500Z"/>
+    <!-- A single bold eye remains visible when reduced. -->
+    <path fill="#1b1c19" d="M721 423C721 406 733 397 746 400C762 404 773 419 775 435L742 435C729 435 722 432 721 423Z"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | default: site.title }}</title>
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | escape }}">
+    {%- endif %}
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0b09">
+    {%- assign favicon_href = page.favicon | default: site.favicon | default: '/assets/paper-dragon-icon.svg' %}
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{{ favicon_href | relative_url }}">
+    {%- if page.noindex %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+    <link rel="stylesheet" href="{{ '/assets/pfly.css' | relative_url }}">
+    {%- for sheet in page.stylesheets %}
+    <link rel="stylesheet" href="{{ sheet | relative_url }}">
+    {%- endfor %}
+  </head>
+  <body>
+    {{ content }}
+  </body>
+</html>

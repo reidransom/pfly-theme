@@ -1,4 +1,5 @@
 [
+  { "id": "pfly", "label": "pfly", "scheme": "dark", "palette": "pfly.json" },
   { "id": "dark", "label": "Dark", "scheme": "dark", "palette": null },
   { "id": "light", "label": "Light", "scheme": "light", "palette": null },
   { "id": "punk", "label": "Punk", "scheme": "dark", "palette": "punk.json" },
