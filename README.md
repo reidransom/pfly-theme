@@ -1,64 +1,78 @@
-# Docside
+# pfly-theme
 
-Docside is a documentation theme for Jigyll, using stock Starlight as visual reference only.
+Reusable [Jigyll](https://github.com/reidransom/jigyll) theme for pFly websites and documentation, based on [Docside](https://github.com/reidransom/docside).
 
-## Start a new site
+## Use the published theme
 
-Install Git and Jigyll 1.13.0 or later, then create a site with Docside:
+Any Jigyll site (Jigyll `1.19.0` or later) can use a published release without vendoring the theme:
+
+1. **Install Jigyll** (for example in `mise.toml`):
+
+   ```toml
+   [tools]
+   "github:reidransom/jigyll" = { version = "1.20.1", matching = "jigyll" }
+   ```
+
+2. **Pin `remote_theme` in `_config.yml`** (do not set both `theme` and `remote_theme`):
+
+   ```yaml
+   title: My Site
+   baseurl: ""
+   remote_theme: https://pkg.pfly.dev/reid/pfly-theme/v1.1.0/
+   navigation:
+     - label: Home
+       link: /
+     - label: Guide
+       link: /guide.html
+   exclude:
+     - _site
+   ```
+
+3. **Available layouts:**
+   - `default` — documentation pages with sidebar navigation, search, and TOC.
+   - `splash` — documentation landing page (supports `hero` front matter).
+   - `landing` — dark marketing/landing shell (`pfly.css`, optional `page.stylesheets`, `page.favicon`, `page.noindex`).
+   - `brand` — editorial/brand doc layout built on `landing` (configurable via `site.theme_brand`: `home_url`, `home_label`, `logo`, `logo_alt`, `section_url`, `section_label`, `copyright`, `footer_url`, `footer_label`).
+   - `not-found` — Docside-styled 404 page.
+
+4. **Preview and build:**
+
+   ```sh
+   jigyll serve
+   jigyll build                      # or: jigyll build --baseurl /docs
+   ```
+
+Jigyll caches `theme.tar.gz`, loads shared CSS, JS, fonts, and palettes from `pkg.pfly.dev`, and writes per-site `assets/search-data.json` and `assets/file-tree-icons.svg` locally. Files in a consumer repo's `_layouts/`, `_includes/`, `_sass/`, or `assets/` override the hosted theme. To upgrade or roll back, change `remote_theme`, restart `jigyll serve`, and rebuild.
+
+## Develop and test
 
 ```sh
-jigyll new my-docs --theme https://github.com/reidransom/docside.git
-cd my-docs
+mise install
+mise run test
+mise exec -- jigyll serve -s docs
 ```
 
-The installer clones Docside into `_theme/docside/`.
+- Shared tokens and fonts live in `assets/pfly.css`. After editing `assets/pfly.css` or `_sass/`, rebuild the Docside stylesheet with `python tools/styles/build.py` (requires Dart Sass) and commit the generated assets.
+- Upstream Docside updates can be merged from the `upstream` remote (`https://github.com/reidransom/docside.git`).
 
-Replace `_config.yml` with a minimal site configuration:
+## Build and publish a release
 
-```yaml
-title: My documentation
-theme: docside
-url: ""
-baseurl: ""
-navigation:
-  - label: Overview
-    link: /
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
-```
-
-Replace `index.md` with an overview:
-
-```markdown
----
-title: Overview
-permalink: /
----
-
-Welcome to my documentation.
-
-## Next steps
-
-Add ordinary Markdown pages and list them in `_config.yml`.
-```
-
-Serve the site from its new directory:
+Commit changes first — packaging exports `_layouts`, `_includes`, `_sass`, and `assets` directly from `HEAD`.
 
 ```sh
-jigyll serve --host 127.0.0.1 --port 4322
+mise run test
+mise run theme-build v1.1.0
+(cd _releases/pfly-theme/v1.1.0 && sha256sum -c ../v1.1.0.sha256)
 ```
 
-Open <http://127.0.0.1:4322/>. The generated site is `_site/`.
+Publish with a standalone Dash API token in `TAKEOFF_API_TOKEN` (defaults to owner `reid`; override with `PFLY_THEME_OWNER`):
 
-See [Getting started](docs/getting-started.md) for page and navigation examples, then read the guides under [`docs/`](docs/).
+```sh
+mise run theme-publish v1.1.0
+```
 
-## Develop the theme
-
-Theme maintainers should use the installed-consumer workflow in [Developing Docside](docs/development.md). It explains how to preview and rebuild this repository's living documentation without making a direct source build look like consumer-installation proof.
+`theme-publish` rebuilds from `HEAD`, verifies the candidate matches the tested build, publishes via `takeoff artifact publish reid/pfly-theme <version>` (writing `theme.tar.gz` last and verifying every public URL), and checks CORS headers. Published versions are immutable; publish fixes under a new version.
 
 ## Attribution
 
-The theme retains upstream notices beside shipped third-party assets. Stock Starlight attribution is in `assets/starlight-LICENSE`, and the frozen Seti file-icon inventory is covered by `assets/file-tree-icons-LICENSE`. Search loads the [MIT-licensed MiniSearch](https://github.com/lucaong/minisearch/blob/v7.2.0/LICENSE.txt) directly from jsDelivr; its bundle is not vendored.
+Retains upstream notices beside shipped third-party assets: Starlight (`assets/starlight-LICENSE`), Seti file icons (`assets/file-tree-icons-LICENSE`), Expressive Code (`assets/expressive-code-LICENSE`), Space Grotesk and IBM Plex Mono (`assets/fonts/*-OFL.txt`), and Basecoat (`assets/vendor/basecoat/LICENSE.md`). Search loads [MIT-licensed MiniSearch](https://github.com/lucaong/minisearch/blob/v7.2.0/LICENSE.txt) from jsDelivr.
